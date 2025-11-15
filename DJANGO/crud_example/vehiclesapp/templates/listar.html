@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehículos</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top left, #b846e5, #0f172a);
+            color: #f9fafb;
+        }
+        .glass {
+            width: 90%;
+            max-width: 950px;
+            background: rgba(15,23,42,0.65);
+            border-radius: 20px;
+            padding: 24px 28px 26px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(148,163,184,0.35);
+        }
+        h1 {
+            margin: 0 0 20px;
+            text-align: center;
+            font-size: 26px;
+            letter-spacing: .5px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 14px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg,#22c55e,#16a34a);
+            color: #f9fafb;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(22,163,74,0.35);
+        }
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        th, td {
+            padding: 10px 12px;
+        }
+        th {
+            background: linear-gradient(135deg,rgba(59,130,246,0.5),rgba(129,140,248,0.5));
+            text-align: left;
+        }
+        tbody tr:nth-child(even) {
+            background: rgba(15,23,42,0.65);
+        }
+        tbody tr:nth-child(odd) {
+            background: rgba(15,23,42,0.4);
+        }
+        tbody tr:hover {
+            background: rgba(59,130,246,0.45);
+        }
+        .acciones a {
+            text-decoration: none;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+        .acciones a:first-child { color: #bfdbfe; }
+        .acciones a:last-child { color: #fecaca; }
+        .empty {
+            text-align: center;
+            padding: 18px 0;
+            color: #cbd5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass">
+        <h1>Vehículos registrados</h1>
+
+        <div class="top-bar">
+            <a href="{% url 'crear' %}" class="btn-primary">+ Crear vehículo</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Color</th>
+                    <th>Modelo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vehiculos %}
+                <tr>
+                    <td>{{ v.placa }}</td>
+                    <td>{{ v.marca }}</td>
+                    <td>{{ v.get_color_display }}</td>
+                    <td>{{ v.modelo }}</td>
+                    <td class="acciones">
+                        <a href="{% url 'editar' v.id %}">Editar</a>
+                        <a href="{% url 'eliminar' v.id %}">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">No hay vehículos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

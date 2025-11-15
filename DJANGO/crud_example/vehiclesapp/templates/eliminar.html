@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar vehículo</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top left, #4f46e5, #0f172a);
+            color: #e5e7eb;
+        }
+        .glass {
+            width: 90%;
+            max-width: 480px;
+            background: rgba(15,23,42,0.7);
+            border-radius: 20px;
+            padding: 24px 26px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(148,163,184,0.35);
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 16px;
+            font-size: 22px;
+            color: #fecaca;
+        }
+        p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-danger {
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg,#ef4444,#b91c1c);
+            color: #fef2f2;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-danger:hover { filter: brightness(1.08); }
+        .btn-secondary {
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(148,163,184,0.3);
+            color: #e5e7eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-secondary:hover {
+            background: rgba(148,163,184,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="glass">
+        <h1>Eliminar vehículo</h1>
+
+        <p>¿Seguro que quieres eliminar el vehículo con placa
+            <strong>{{ vehiculo.placa }}</strong>?</p>
+
+        <div class="buttons">
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger">Sí, eliminar</button>
+            </form>
+            <a href="{% url 'listar' %}" class="btn-secondary">Cancelar</a>
+        </div>
+    </div>
+</body>
+</html>
