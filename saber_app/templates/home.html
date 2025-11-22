@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    
+    <title>+SABER – Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="{% static 'css/saber.css' %}">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .navbar {
+            border-bottom: 2px solid #1e73be;
+        }
+
+        /* AQUÍ ESTÁ EL CAMBIO IMPORTANTE */
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            transition: transform .2s ease;
+            text-align: center;
+
+            /* mismas dimensiones para todas */
+            height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-module {
+            width: 100%;
+            font-size: 1rem;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .dashboard-icon {
+            font-size: 60px;
+            color: #1e73be;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+  
+<!-- TOP HELP BAR -->
+<div class="w-100 text-start px-3 py-1" style="background:#f0f2f7; font-size:0.85rem; color:#555;">
+    ¿Necesita ayuda? 01-8000 123-456
+    <div class="float-end me-2">By: Shary Alejandra Velasquez R.</div>
+</div>
+
+<!-- NAVBAR PRINCIPAL -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'img/logo_saber.png' %}" width="45" class="me-2" alt="Logo +SABER">
+            <div>
+                <strong>+SABER</strong><br>
+                <span style="font-size:0.75rem; color:#666;">Tu camino al éxito académico</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse ms-auto" id="mainNavbar">
+            <ul class="navbar-nav ms-auto">
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Inicio</a>
+                    </li>
+
+                    {% if user.is_superuser %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'reporte_rendimiento' %}">Ver reportes</a>
+                        </li>
+
+                    {% elif user.is_staff %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'registrar_calificacion' %}">
+                                Registrar calificaciones
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'reporte_rendimiento' %}">
+                                Ver reportes
+                            </a>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'mis_calificaciones' %}">
+                                Mis calificaciones
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="{% url 'logout' %}">
+                            Salir ({{ user.username }})
+                        </a>
+                    </li>
+
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="container py-5">
+    <h2 class="mb-4 text-center fw-bold">Panel principal del sistema académico</h2>
+
+    <div class="row g-4 justify-content-center">
+
+        {% if user.is_superuser %}
+            <!-- ADMIN: SOLO REPORTES -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">📊</div>
+                    <h4 class="fw-bold mb-3">Reportes académicos</h4>
+                    <p>Generación de reportes en PDF y Excel.</p>
+                    <a href="{% url 'reporte_rendimiento' %}" class="btn btn-info text-white btn-module mt-2">
+                        Ir a reportes
+                    </a>
+                </div>
+            </div>
+
+        {% elif user.is_staff %}
+            <!-- DOCENTE: REGISTRAR + REPORTES -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">📘</div>
+                    <h4 class="fw-bold mb-3">Módulo Docente</h4>
+                    <p>Registrar, modificar y consultar calificaciones de estudiantes.</p>
+                    <a href="{% url 'registrar_calificacion' %}" class="btn btn-primary btn-module mt-2">
+                        Ir al módulo docente
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">📊</div>
+                    <h4 class="fw-bold mb-3">Reportes académicos</h4>
+                    <p>Generación de reportes en PDF y Excel.</p>
+                    <a href="{% url 'reporte_rendimiento' %}" class="btn btn-info text-white btn-module mt-2">
+                        Ir a reportes
+                    </a>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- ESTUDIANTE: SOLO MÓDULO ESTUDIANTE -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">🎓</div>
+                    <h4 class="fw-bold mb-3">Módulo Estudiante</h4>
+                    <p>Consulta completa de notas y actividades académicas.</p>
+                    <a href="{% url 'mis_calificaciones' %}" class="btn btn-success btn-module mt-2">
+                        Ir al módulo estudiante
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2025 — Todos los derechos reservados.
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
